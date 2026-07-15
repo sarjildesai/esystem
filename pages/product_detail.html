@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esystem | Product Details</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap');
+
+        :root{
+            --ink:#12172B;
+            --ink-soft:#5B6280;
+            --paper:#F7F8FC;
+            --paper-dim:#ECEEF6;
+            --line:#E1E4EF;
+            --brand:#3B49DF;
+            --brand-dark:#2635B0;
+            --accent:#FF7A45;
+            --accent-dark:#E85F2C;
+            --success:#1E9E6C;
+            --success-bg:#E7F7EF;
+            --warn:#B7791F;
+            --warn-bg:#FFF3DE;
+            --danger:#E23D45;
+            --danger-bg:#FDEAEA;
+            --radius:16px;
+        }
+
+        *{margin:0;padding:0;box-sizing:border-box;}
+
+        body{
+            font-family:'Inter',Arial,sans-serif;
+            background:var(--paper);
+            color:var(--ink);
+        }
+
+        h1,h2,h3{font-family:'Sora',Arial,sans-serif;}
+
+        header.top{
+            position:sticky;
+            top:0;
+            z-index:10;
+            background:var(--ink);
+            color:#fff;
+            padding:16px 28px;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+        }
+
+        header.top .logo{
+            font-family:'Sora',Arial,sans-serif;
+            font-weight:800;
+            font-size:19px;
+        }
+
+        header.top .logo span{color:var(--accent);}
+
+        nav{display:flex;gap:26px;}
+
+        nav a{
+            text-decoration:none;
+            color:#C4C9E6;
+            font-weight:600;
+            font-size:14px;
+            transition:color .2s ease;
+        }
+
+        nav a:hover, nav a.active{color:#fff;}
+
+        .wrap{
+            max-width:1000px;
+            margin:36px auto 60px;
+            padding:0 24px;
+        }
+
+        .back-link{
+            display:inline-block;
+            margin-bottom:20px;
+            color:var(--ink-soft);
+            text-decoration:none;
+            font-size:14px;
+            font-weight:600;
+        }
+
+        .back-link:hover{color:var(--brand);}
+
+        .detail-card{
+            background:#fff;
+            border:1px solid var(--line);
+            border-radius:var(--radius);
+            padding:32px;
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:36px;
+        }
+
+        .image-box{
+            width:100%;
+            aspect-ratio:1/1;
+            border-radius:var(--radius);
+            background:var(--paper-dim);
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:80px;
+            overflow:hidden;
+        }
+
+        .image-box img{
+            width:100%;
+            height:100%;
+            object-fit:cover;
+        }
+
+        .info h2{font-size:28px;margin-bottom:12px;}
+
+        .info .price{
+            font-family:'JetBrains Mono',monospace;
+            font-size:26px;
+            font-weight:700;
+            color:var(--brand);
+            margin-bottom:16px;
+        }
+
+        .stock{
+            display:inline-flex;
+            align-items:center;
+            gap:6px;
+            font-size:13px;
+            font-weight:600;
+            padding:5px 12px;
+            border-radius:999px;
+            width:fit-content;
+            margin-bottom:24px;
+        }
+
+        .stock .dot{width:7px;height:7px;border-radius:50%;}
+
+        .stock.good{background:var(--success-bg);color:var(--success);}
+        .stock.good .dot{background:var(--success);}
+
+        .stock.low{background:var(--warn-bg);color:var(--warn);}
+        .stock.low .dot{background:var(--warn);}
+
+        .stock.out{background:var(--danger-bg);color:var(--danger);}
+        .stock.out .dot{background:var(--danger);}
+
+        .info .meta{
+            font-size:14px;
+            color:var(--ink-soft);
+            margin-bottom:24px;
+            line-height:1.6;
+        }
+
+        .info form button{
+            width:100%;
+            padding:14px;
+            border:none;
+            border-radius:10px;
+            background:var(--accent);
+            color:#fff;
+            font-weight:700;
+            font-size:15px;
+            cursor:pointer;
+            transition:background .2s ease;
+        }
+
+        .info form button:hover{background:var(--accent-dark);}
+
+        .info form button:disabled{
+            background:var(--paper-dim);
+            color:var(--ink-soft);
+            cursor:not-allowed;
+        }
+
+        .banner{
+            padding:12px 16px;
+            border-radius:10px;
+            margin-bottom:20px;
+            font-weight:600;
+            font-size:14px;
+        }
+
+        .banner.info{background:var(--success-bg);color:var(--success);}
+
+        footer{
+            text-align:center;
+            color:var(--ink-soft);
+            padding:20px;
+            font-size:13px;
+            font-family:'JetBrains Mono',monospace;
+        }
+
+        @media(max-width:720px){
+            .detail-card{grid-template-columns:1fr;}
+        }
+    </style>
+
+</head>
+
+<body>
+
+<header class="top">
+    <div class="logo">E<span>System</span></div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/products" class="active">Products</a>
+        <a href="/cart">Cart</a>
+        <a href="/login">Login</a>
+    </nav>
+</header>
+
+<div class="wrap">
+
+    <a class="back-link" href="/products">&larr; Back to Products</a>
+
+    <div id="banner" class="banner" style="display:none;"></div>
+
+    <div class="detail-card" id="productDetail">
+        <p>Loading product...</p>
+    </div>
+
+</div>
+
+<footer>© 2026 ESYSTEM.WEBSITE</footer>
+
+<script>
+    function getCookie(name) {
+        const match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+        return match ? decodeURIComponent(match[2]) : null;
+    }
+
+    const loggedInUser = getCookie('username') || 'customer';
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('msg')) {
+        const banner = document.getElementById('banner');
+        banner.textContent = params.get('msg');
+        banner.className = 'banner info';
+        banner.style.display = 'block';
+    }
+
+    function getProductIdFromUrl() {
+        const parts = window.location.pathname.split('/').filter(Boolean);
+        return parts[parts.length - 1];
+    }
+
+    async function loadProductDetail() {
+        const pid = getProductIdFromUrl();
+        const res = await fetch(`/api/product/${pid}`);
+        const product = await res.json();
+
+        const container = document.getElementById('productDetail');
+
+        if (product.error) {
+            container.innerHTML = `<p>Product not found.</p>`;
+            return;
+        }
+
+        const imageHtml = product.image
+            ? `<img src="${product.image}" alt="${product.name}">`
+            : `🛒`;
+
+        let stockClass = 'good';
+        let stockLabel = `${product.stock} in stock`;
+        let disabled = '';
+
+        if (product.stock === 0) {
+            stockClass = 'out';
+            stockLabel = 'Out of stock';
+            disabled = 'disabled';
+        } else if (product.stock <= 5) {
+            stockClass = 'low';
+            stockLabel = `${product.stock} left`;
+        }
+
+        container.innerHTML = `
+            <div class="image-box">${imageHtml}</div>
+            <div class="info">
+                <h2>${product.name}</h2>
+                <div class="price">₹${product.price}</div>
+                <span class="stock ${stockClass}"><span class="dot"></span>${stockLabel}</span>
+                <div class="meta">Product ID: ${product.id}</div>
+                <form action="/cart/add" method="post">
+                    <input type="hidden" name="username" value="${loggedInUser}">
+                    <input type="hidden" name="pid" value="${product.id}">
+                    <button ${disabled}>${product.stock === 0 ? 'Out of Stock' : 'Add to Cart'}</button>
+                </form>
+            </div>
+        `;
+    }
+
+    loadProductDetail();
+</script>
+
+</body>
+
+</html>

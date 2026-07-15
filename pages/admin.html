@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Dashboard</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap');
+
+:root{
+    --ink:#12172B;
+    --ink-soft:#5B6280;
+    --paper:#F7F8FC;
+    --line:#E1E4EF;
+    --brand:#3B49DF;
+    --brand-dark:#2635B0;
+    --accent:#FF7A45;
+    --danger:#E23D45;
+    --danger-bg:#FDEAEA;
+    --success:#1E9E6C;
+    --success-bg:#E7F7EF;
+    --radius:16px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    font-family:'Inter',Arial,sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+}
+
+h1,h2,h3{font-family:'Sora',Arial,sans-serif;}
+
+header{
+    background:var(--ink);
+    color:#fff;
+    text-align:center;
+    padding:20px;
+}
+
+header h1{font-size:19px;}
+
+nav{
+    background:#fff;
+    border-bottom:1px solid var(--line);
+    padding:15px;
+    text-align:center;
+}
+
+nav a{
+    text-decoration:none;
+    color:var(--ink-soft);
+    font-weight:600;
+    margin:15px;
+    font-size:14px;
+}
+
+nav a:hover{color:var(--brand);}
+
+.wrap{
+    width:90%;
+    max-width:900px;
+    margin:32px auto;
+}
+
+h2.title{
+    text-align:center;
+    font-size:26px;
+    margin-bottom:26px;
+}
+
+#banner{
+    padding:12px 16px;
+    border-radius:10px;
+    margin-bottom:20px;
+    text-align:center;
+    font-weight:600;
+    font-size:14px;
+    background:var(--success-bg);
+    color:var(--success);
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:18px;
+    margin-bottom:18px;
+}
+
+.section{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px;
+}
+
+.section-head{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:16px;
+}
+
+.section-head .badge{
+    width:32px;height:32px;
+    border-radius:9px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:15px;
+}
+
+.section.add .badge{background:#E7F7EF;}
+.section.update .badge{background:#EAEBFB;}
+.section.delete .badge{background:var(--danger-bg);}
+
+.section h3{font-size:15px;}
+
+input{
+    width:100%;
+    padding:11px 13px;
+    margin-bottom:10px;
+    font-size:14px;
+    font-family:'Inter',Arial,sans-serif;
+    border:1.5px solid var(--line);
+    border-radius:9px;
+    background:var(--paper);
+}
+
+input:focus{outline:none;border-color:var(--brand);background:#fff;}
+
+button{
+    width:100%;
+    padding:12px;
+    background:var(--brand);
+    color:#fff;
+    border:none;
+    border-radius:9px;
+    font-size:14px;
+    font-weight:700;
+    font-family:'Inter',Arial,sans-serif;
+    cursor:pointer;
+    transition:background .2s ease;
+}
+
+button:hover{background:var(--brand-dark);}
+
+.section.delete button{background:var(--danger);}
+.section.delete button:hover{background:#C22E35;}
+
+.actions{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+}
+
+.actions button{background:transparent;border:1.5px solid var(--ink);color:var(--ink);}
+.actions button:hover{background:var(--ink);color:#fff;}
+
+footer{
+    text-align:center;
+    color:var(--ink-soft);
+    padding:20px;
+    font-size:13px;
+    font-family:'JetBrains Mono',monospace;
+}
+
+@media(max-width:640px){
+    .actions{grid-template-columns:1fr;}
+}
+
+table{
+    width:100%;
+    margin-top:16px;
+    border-collapse:collapse;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+}
+
+table th, table td{
+    padding:10px;
+    text-align:left;
+}
+
+table tr{
+    border-bottom:1px solid var(--line);
+}
+.status-select{
+    padding:6px 10px;
+    border-radius:6px;
+    border:1px solid var(--line);
+    font-size:13px;
+}
+
+.status-update-btn{
+    padding:6px 12px;
+    border:none;
+    border-radius:6px;
+    background:var(--brand);
+    color:#fff;
+    font-weight:600;
+    font-size:12px;
+    cursor:pointer;
+    margin-left:6px;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>Admin Dashboard</h1>
+</header>
+
+<nav>
+<a href="/">Home</a>
+<a href="/products">Products</a>
+<a href="/admin">Dashboard</a>
+<a href="/login">Logout</a>
+</nav>
+
+<div class="wrap">
+
+<div id="banner" style="display:none;"></div>
+
+<h2 class="title">Administrator Panel</h2>
+
+<div class="grid">
+
+<div class="section add">
+
+<div class="section-head">
+    <div class="badge">+</div>
+    <h3>Add Product</h3>
+</div>
+
+<form action="/admin/add-product" method="post">
+
+<input type="number" name="pid" placeholder="Product ID" required>
+<input type="text" name="name" placeholder="Product Name" required>
+<input type="number" name="price" placeholder="Price" required>
+<input type="number" name="stock" placeholder="Stock" required>
+<input type="text" name="image" id="imageUrlInput" placeholder="Image URL (optional)">
+<input type="file" id="imageFileInput" accept="image/*" style="margin-bottom:10px;">
+
+<button type="submit">Add Product</button>
+
+</form>
+
+</div>
+
+<div class="section update">
+
+<div class="section-head">
+    <div class="badge">*</div>
+    <h3>Update Product</h3>
+</div>
+
+<form action="/admin/update-product" method="post">
+
+<input type="number" name="pid" placeholder="Product ID" required>
+<input type="text" name="name" placeholder="New Product Name">
+<input type="number" name="price" placeholder="New Price">
+<input type="number" name="stock" placeholder="New Stock">
+<input type="text" name="image" id="updateImageUrlInput" placeholder="New Image URL (optional)">
+<input type="file" id="updateImageFileInput" accept="image/*" style="margin-bottom:10px;">
+
+<button type="submit">Update Product</button>
+
+</form>
+
+</div>
+
+<div class="section delete">
+
+<div class="section-head">
+    <div class="badge">X</div>
+    <h3>Delete Product</h3>
+</div>
+
+<form action="/admin/delete-product" method="post">
+
+<input type="number" name="pid" placeholder="Product ID" required>
+
+<button type="submit">Delete Product</button>
+
+</form>
+
+</div>
+
+</div>
+
+<div class="actions">
+    <div class="actions" style="margin-top:14px;">
+    <button onclick="loadOrders()">View All Orders</button>
+</div>
+
+<div id="orderTable"></div>
+
+
+<button onclick="loadProducts()">View All Products</button>
+
+<button onclick="loadCarts()">View Customer Carts</button>
+
+</div>
+
+<div id="productTable"></div>
+<div id="cartTable"></div>
+
+</div>
+
+<footer>2026 Esystem Website</footer>
+
+<script>
+      async function loadOrders() {
+        const res = await fetch('/admin/orders');
+        const orders = await res.json();
+
+        let html = '<table><tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th>Update</th></tr>';
+
+        orders.forEach(function(order) {
+            const itemsSummary = order.items.map(i => i.name + ' x' + i.quantity).join(', ');
+
+            html += '<tr>' +
+                '<td>#' + order.order_id + '</td>' +
+                '<td>' + order.customer + '</td>' +
+                '<td>' + itemsSummary + '</td>' +
+                '<td>Rs.' + order.total + '</td>' +
+                '<td>' + order.status + '</td>' +
+                '<td>' +
+                    '<select class="status-select" id="status-' + order.order_id + '">' +
+                        '<option value="Pending"' + (order.status === 'Pending' ? ' selected' : '') + '>Pending</option>' +
+                        '<option value="Shipped"' + (order.status === 'Shipped' ? ' selected' : '') + '>Shipped</option>' +
+                        '<option value="Delivered"' + (order.status === 'Delivered' ? ' selected' : '') + '>Delivered</option>' +
+                        '<option value="Cancelled"' + (order.status === 'Cancelled' ? ' selected' : '') + '>Cancelled</option>' +
+                    '</select>' +
+                    '<button class="status-update-btn" onclick="updateOrderStatus(' + order.order_id + ')">Update</button>' +
+                '</td>' +
+            '</tr>';
+        });
+
+        html += '</table>';
+        document.getElementById('orderTable').innerHTML = html;
+    }
+    async function updateOrderStatus(orderId) {
+        const status = document.getElementById('status-' + orderId).value;
+
+        const formData = new FormData();
+        formData.append('order_id', orderId);
+        formData.append('status', status);
+
+        await fetch('/admin/update-order-status', {
+            method: 'POST',
+            body: formData
+        });
+
+        loadOrders();
+    }
+
+    async function loadProducts() {
+        try {
+            const res = await fetch('/admin/products');
+            if (!res.ok) {
+                document.getElementById('productTable').innerHTML =
+                    '<p style="color:#E23D45;">Failed to load products (status ' + res.status + ')</p>';
+                return;
+            }
+            const products = await res.json();
+
+            let html = '<table><tr><th>ID</th><th>Name</th><th>Price</th><th>Stock</th><th>Image</th></tr>';
+
+            products.forEach(function(p) {
+                const id = p.pid !== undefined ? p.pid : (p.id !== undefined ? p.id : p._id);
+                html += '<tr>' +
+                    '<td>' + id + '</td>' +
+                    '<td>' + p.name + '</td>' +
+                    '<td>Rs.' + p.price + '</td>' +
+                    '<td>' + p.stock + '</td>' +
+                    '<td>' + (p.image ? '<img src="' + p.image + '" style="height:40px;">' : '-') + '</td>' +
+                '</tr>';
+            });
+
+            html += '</table>';
+            document.getElementById('productTable').innerHTML = html;
+        } catch (err) {
+            console.error('loadProducts error:', err);
+            document.getElementById('productTable').innerHTML =
+                '<p style="color:#E23D45;">Error loading products — check console.</p>';
+        }
+    }
+
+    function normalizeCartsResponse(data) {
+        if (Array.isArray(data)) return data;
+
+        if (!data || typeof data !== 'object') return null;
+
+        const wrapperKeys = ['carts', 'data', 'results', 'items', 'rows'];
+        for (const key of wrapperKeys) {
+            if (Array.isArray(data[key])) return data[key];
+        }
+
+        for (const key of wrapperKeys) {
+            if (data[key] && typeof data[key] === 'object' && !Array.isArray(data[key])) {
+                const inner = normalizeCartsResponse(data[key]);
+                if (inner) return inner;
+            }
+        }
+
+        if ('items' in data || 'customer' in data) {
+            return [data];
+        }
+
+      
+const values = Object.values(data);
+if (values.length > 0 && values.every(v => v && typeof v === 'object' && !Array.isArray(v))) {
+    return values;
+}
+
+if (values.length > 0 && values.every(v => Array.isArray(v))) {
+    return Object.entries(data).map(function([customer, items]) {
+        return { customer: customer, items: items };
+    });
+}
+
+return null;
+    }
+
+    async function loadCarts() {
+        try {
+            const res = await fetch('/admin/carts');
+            if (!res.ok) {
+                document.getElementById('cartTable').innerHTML =
+                    '<p style="color:#E23D45;">Failed to load carts (status ' + res.status + ')</p>';
+                return;
+            }
+            const data = await res.json();
+
+            const carts = normalizeCartsResponse(data);
+
+            if (!carts) {
+                console.error('Unexpected /admin/carts response shape:', data);
+                document.getElementById('cartTable').innerHTML =
+                    '<p style="color:#E23D45;">Unexpected response format — check console for the raw data.</p>';
+                return;
+            }
+
+            if (carts.length === 0) {
+                document.getElementById('cartTable').innerHTML = '<p>No carts found.</p>';
+                return;
+            }
+
+            let html = '<table><tr><th>Customer</th><th>Items</th><th>Total</th></tr>';
+
+            carts.forEach(function(cart) {
+                const customer = cart.customer || cart.username || cart.user || cart.email || cart.customer_id || cart.id || '-';
+
+                const rawItems = Array.isArray(cart.items) ? cart.items
+                    : Array.isArray(cart.products) ? cart.products
+                    : [];
+
+                const itemsSummary = rawItems.map(function(i) {
+                    const name = i.name || i.product_name || i.title || ('#' + (i.pid || i.id || '?'));
+                    const qty = i.quantity !== undefined ? i.quantity : (i.qty !== undefined ? i.qty : 1);
+                    return name + ' x' + qty;
+                }).join(', ') || '-';
+
+                let total = cart.total;
+                if (total === undefined) {
+                    total = rawItems.reduce(function(sum, i) {
+                        const price = Number(i.price) || 0;
+                        const qty = Number(i.quantity !== undefined ? i.quantity : i.qty) || 1;
+                        return sum + price * qty;
+                    }, 0);
+                }
+
+                html += '<tr>' +
+                    '<td>' + customer + '</td>' +
+                    '<td>' + itemsSummary + '</td>' +
+                    '<td>Rs.' + total + '</td>' +
+                '</tr>';
+            });
+
+            html += '</table>';
+            document.getElementById('cartTable').innerHTML = html;
+        } catch (err) {
+            console.error('loadCarts error:', err);
+            document.getElementById('cartTable').innerHTML =
+                '<p style="color:#E23D45;">Error loading carts — check console.</p>';
+        }
+    }
+
+    document.getElementById('imageFileInput').addEventListener('change', async function(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        const formData = new FormData();
+        formData.append('file', file);
+
+        const res = await fetch('/admin/upload-image', {
+            method: 'POST',
+            body: formData
+        });
+        const data = await res.json();
+        document.getElementById('imageUrlInput').value = data.image_url;
+    });
+
+    document.getElementById('updateImageFileInput').addEventListener('change', async function(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        const formData = new FormData();
+        formData.append('file', file);
+
+        const res = await fetch('/admin/upload-image', {
+            method: 'POST',
+            body: formData
+        });
+        const data = await res.json();
+        document.getElementById('updateImageUrlInput').value = data.image_url;
+    });
+</script>
+
+</body>
+
+</html>

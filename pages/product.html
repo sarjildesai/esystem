@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esystem | Products</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap');
+
+        :root{
+            --ink:#12172B;
+            --ink-soft:#5B6280;
+            --paper:#F7F8FC;
+            --paper-dim:#ECEEF6;
+            --line:#E1E4EF;
+            --brand:#3B49DF;
+            --brand-dark:#2635B0;
+            --accent:#FF7A45;
+            --accent-dark:#E85F2C;
+            --success:#1E9E6C;
+            --success-bg:#E7F7EF;
+            --warn:#B7791F;
+            --warn-bg:#FFF3DE;
+            --danger:#E23D45;
+            --danger-bg:#FDEAEA;
+            --radius:16px;
+        }
+
+        *{margin:0;padding:0;box-sizing:border-box;}
+
+        body{
+            font-family:'Inter',Arial,sans-serif;
+            background:var(--paper);
+            color:var(--ink);
+        }
+
+        h1,h2,h3{font-family:'Sora',Arial,sans-serif;}
+
+        header.top{
+            position:sticky;
+            top:0;
+            z-index:10;
+            background:var(--ink);
+            color:#fff;
+            padding:16px 28px;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+        }
+
+        header.top .logo{
+            font-family:'Sora',Arial,sans-serif;
+            font-weight:800;
+            font-size:19px;
+        }
+
+        header.top .logo span{color:var(--accent);}
+
+        nav{
+            display:flex;
+            gap:26px;
+        }
+
+        nav a{
+            text-decoration:none;
+            color:#C4C9E6;
+            font-weight:600;
+            font-size:14px;
+            transition:color .2s ease;
+        }
+
+        nav a:hover, nav a.active{color:#fff;}
+
+        .page-head{
+            max-width:1080px;
+            margin:36px auto 0;
+            padding:0 24px;
+            display:flex;
+            justify-content:space-between;
+            align-items:flex-end;
+            gap:20px;
+            flex-wrap:wrap;
+        }
+
+        .page-head h2{font-size:28px;}
+        .page-head p{color:var(--ink-soft);font-size:14px;margin-top:4px;}
+
+        .search-form{
+            display:flex;
+            align-items:center;
+            background:#fff;
+            border:1.5px solid var(--line);
+            border-radius:999px;
+            padding:6px 6px 6px 18px;
+            gap:8px;
+            box-shadow:0 8px 20px -12px rgba(18,23,43,.15);
+        }
+
+        .search-form input{
+            border:none;
+            outline:none;
+            font-size:14px;
+            font-family:'Inter',Arial,sans-serif;
+            width:200px;
+            background:transparent;
+        }
+
+        .search-form button{
+            border:none;
+            background:var(--brand);
+            color:#fff;
+            font-weight:700;
+            font-size:13px;
+            padding:9px 18px;
+            border-radius:999px;
+            cursor:pointer;
+            transition:background .2s ease;
+        }
+
+        .search-form button:hover{background:var(--brand-dark);}
+
+        .wrap{
+            max-width:1080px;
+            margin:26px auto 60px;
+            padding:0 24px;
+        }
+
+        .banner{
+            padding:12px 16px;
+            border-radius:10px;
+            margin-bottom:20px;
+            text-align:left;
+            font-weight:600;
+            font-size:14px;
+        }
+
+        .banner.info{background:var(--success-bg);color:var(--success);}
+
+        .grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+            gap:18px;
+        }
+
+        .pcard{
+            background:#fff;
+            border:1px solid var(--line);
+            border-radius:var(--radius);
+            padding:20px;
+            display:flex;
+            flex-direction:column;
+            gap:10px;
+            transition:transform .2s ease, box-shadow .2s ease;
+        }
+
+        .pcard:hover{
+            transform:translateY(-4px);
+            box-shadow:0 20px 32px -18px rgba(18,23,43,.28);
+        }
+
+        .tile{
+            width:100%;
+            height:88px;
+            border-radius:12px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:34px;
+            background:var(--paper-dim);
+            overflow:hidden;
+        }
+
+        .tile img{
+            width:100%;
+            height:100%;
+            object-fit:cover;
+        }
+
+        .pcard h3{font-size:16px;font-weight:700;}
+
+        .price{
+            font-family:'JetBrains Mono',monospace;
+            font-size:18px;
+            font-weight:600;
+            color:var(--brand);
+        }
+
+        .stock{
+            display:inline-flex;
+            align-items:center;
+            gap:6px;
+            font-size:12px;
+            font-weight:600;
+            padding:4px 10px;
+            border-radius:999px;
+            width:fit-content;
+        }
+
+        .stock .dot{width:7px;height:7px;border-radius:50%;}
+
+        .stock.good{background:var(--success-bg);color:var(--success);}
+        .stock.good .dot{background:var(--success);}
+
+        .stock.low{background:var(--warn-bg);color:var(--warn);}
+        .stock.low .dot{background:var(--warn);}
+
+        .stock.out{background:var(--danger-bg);color:var(--danger);}
+        .stock.out .dot{background:var(--danger);}
+
+        .pcard form{margin-top:auto;}
+
+        .pcard button{
+            width:100%;
+            padding:11px;
+            border:none;
+            border-radius:10px;
+            background:var(--accent);
+            color:#fff;
+            font-weight:700;
+            font-size:14px;
+            cursor:pointer;
+            transition:background .2s ease;
+        }
+
+        .pcard button:hover{background:var(--accent-dark);}
+
+        .pcard button:disabled{
+            background:var(--paper-dim);
+            color:var(--ink-soft);
+            cursor:not-allowed;
+        }
+
+        .pcard .wishlist-btn{
+            background:transparent;
+            border:1.5px solid var(--brand);
+            color:var(--brand);
+            margin-top:6px;
+        }
+
+        .pcard .wishlist-btn:hover{background:var(--brand);color:#fff;}
+
+        .view-cart-row{
+            text-align:center;
+            margin-top:34px;
+            display:flex;
+            justify-content:center;
+            gap:16px;
+        }
+
+        .view-cart-row a{text-decoration:none;}
+
+        .view-cart-row button{
+            padding:12px 26px;
+            border:1.5px solid var(--ink);
+            background:transparent;
+            color:var(--ink);
+            font-weight:700;
+            font-size:14px;
+            border-radius:10px;
+            cursor:pointer;
+            transition:background .2s ease, color .2s ease;
+        }
+
+        .view-cart-row button:hover{background:var(--ink);color:#fff;}
+
+        .wishlist-section{
+            margin-top:50px;
+        }
+
+        .wishlist-section h2{
+            font-size:22px;
+            margin-bottom:16px;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            background:#fff;
+            border:1px solid var(--line);
+            border-radius:var(--radius);
+            overflow:hidden;
+        }
+
+        table th, table td{
+            padding:10px;
+            text-align:left;
+        }
+
+        table tr{
+            border-bottom:1px solid var(--line);
+        }
+
+        table button{
+            padding:6px 12px;
+            border:none;
+            border-radius:8px;
+            background:var(--danger);
+            color:#fff;
+            font-weight:600;
+            font-size:12px;
+            cursor:pointer;
+        }
+
+        .status-badge{
+            display:inline-flex;
+            align-items:center;
+            font-size:12px;
+            font-weight:700;
+            padding:4px 10px;
+            border-radius:999px;
+        }
+
+        .status-pending{background:var(--warn-bg);color:var(--warn);}
+        .status-shipped{background:#E4EAFE;color:var(--brand);}
+        .status-delivered{background:var(--success-bg);color:var(--success);}
+        .status-cancelled{background:var(--danger-bg);color:var(--danger);}
+
+        footer{
+            text-align:center;
+            color:var(--ink-soft);
+            padding:20px;
+            font-size:13px;
+            font-family:'JetBrains Mono',monospace;
+        }
+
+        @media(max-width:640px){
+            header.top{flex-direction:column;gap:12px;align-items:flex-start;}
+            .search-form input{width:140px;}
+        }
+    </style>
+
+</head>
+
+<body>
+
+<header class="top">
+
+    <div class="logo">E<span>System</span></div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/products" class="active">Products</a>
+        <a href="/cart">Cart</a>
+        <a href="/login">Login</a>
+    </nav>
+
+</header>
+
+<div class="page-head">
+
+    <div>
+        <h2>Available products</h2>
+        <p>Everything currently in stock.</p>
+    </div>
+
+    <form class="search-form" action="/api/search" method="get">
+
+        <input
+            type="text"
+            name="keyword"
+            placeholder="Search products...">
+
+        <button type="submit">
+            Search
+        </button>
+
+    </form>
+
+</div>
+
+<div class="wrap">
+
+    <div id="banner" class="banner" style="display:none;"></div>
+
+    <div class="grid" id="productGrid">
+        <p>Loading products...</p>
+    </div>
+
+    <div class="view-cart-row">
+
+        <a href="/cart">
+            <button>
+                View Cart
+            </button>
+        </a>
+
+    </div>
+
+    <div class="wishlist-section">
+        <h2>My Wishlist</h2>
+        <div id="wishlistTable"><p>Loading wishlist...</p></div>
+    </div>
+
+    <div class="wishlist-section">
+        <h2>My Orders</h2>
+        <div id="ordersTable"><p>Loading orders...</p></div>
+    </div>
+
+</div>
+
+<footer>© 2026 ESYSTEM.WEBSITE</footer>
+<script>
+    function getCookie(name) {
+        const match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+        return match ? decodeURIComponent(match[2]) : null;
+    }
+
+    const loggedInUser = getCookie('username') || 'customer';
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('msg')) {
+        const banner = document.getElementById('banner');
+        banner.textContent = params.get('msg');
+        banner.className = 'banner info';
+        banner.style.display = 'block';
+    }
+
+    async function loadProductGrid() {
+        const res = await fetch('/api/product');
+        const products = await res.json();
+
+        const grid = document.getElementById('productGrid');
+
+        if (products.length === 0) {
+            grid.innerHTML = `<p>No products available.</p>`;
+            return;
+        }
+
+        grid.innerHTML = products.map(p => {
+            const imageHtml = p.image
+                ? `<img src="${p.image}" alt="${p.name}">`
+                : `🛒`;
+
+            let stockClass = 'good';
+            let stockLabel = `${p.stock} in stock`;
+            let disabled = '';
+
+            if (p.stock === 0) {
+                stockClass = 'out';
+                stockLabel = 'Out of stock';
+                disabled = 'disabled';
+            } else if (p.stock <= 5) {
+                stockClass = 'low';
+                stockLabel = `${p.stock} left`;
+            }
+
+            return `
+                <div class="pcard">
+                    <div class="tile">${imageHtml}</div>
+                    <h3>${p.name}</h3>
+                    <div class="price">₹${p.price}</div>
+                    <span class="stock ${stockClass}"><span class="dot"></span>${stockLabel}</span>
+                    <form action="/cart/add" method="post">
+                        <input type="hidden" name="username" value="${loggedInUser}">
+                        <input type="hidden" name="pid" value="${p.id}">
+                        <button ${disabled}>${p.stock === 0 ? 'Out of Stock' : 'Add to Cart'}</button>
+                    </form>
+                    <button class="wishlist-btn" onclick="addToWishlist(${p.id})">Add to Wishlist</button>
+                </div>
+            `;
+        }).join('');
+    }
+
+    async function addToWishlist(pid) {
+        const formData = new FormData();
+        formData.append('pid', pid);
+
+        const res = await fetch('/wishlist/add', {
+            method: 'POST',
+            body: formData
+        });
+        const data = await res.json();
+
+        const banner = document.getElementById('banner');
+        banner.textContent = data.message;
+        banner.className = 'banner info';
+        banner.style.display = 'block';
+
+        loadWishlist();
+    }
+
+    async function removeFromWishlist(pid) {
+        const formData = new FormData();
+        formData.append('pid', pid);
+
+        await fetch('/wishlist/remove', {
+            method: 'POST',
+            body: formData
+        });
+
+        loadWishlist();
+    }
+
+    async function loadWishlist() {
+        const res = await fetch('/api/wishlist');
+        const data = await res.json();
+
+        const container = document.getElementById('wishlistTable');
+
+        if (!data.success) {
+            container.innerHTML = `<p>${data.message}</p>`;
+            return;
+        }
+
+        let html = '<table><tr><th>Product</th><th>Price</th><th></th></tr>';
+
+        data.wishlist.forEach(item => {
+            html += `<tr>
+                <td>${item.name}</td>
+                <td>₹${item.price}</td>
+                <td><button onclick="removeFromWishlist(${item.id})">Remove</button></td>
+            </tr>`;
+        });
+
+        html += '</table>';
+        container.innerHTML = html;
+    }
+
+    function statusClass(status) {
+        const s = (status || '').toLowerCase();
+        if (s === 'shipped') return 'status-shipped';
+        if (s === 'delivered') return 'status-delivered';
+        if (s === 'cancelled') return 'status-cancelled';
+        return 'status-pending';
+    }
+
+    async function loadOrders() {
+        const res = await fetch('/api/orders');
+        const data = await res.json();
+
+        const container = document.getElementById('ordersTable');
+
+        if (!data.success) {
+            container.innerHTML = `<p>${data.message}</p>`;
+            return;
+        }
+
+        let html = '<table><tr><th>Order ID</th><th>Items</th><th>Total</th><th>Status</th></tr>';
+
+        data.orders.forEach(order => {
+            const itemsSummary = order.items
+                .map(i => `${i.name} x${i.quantity}`)
+                .join(', ');
+
+            html += `<tr>
+                <td>#${order.order_id}</td>
+                <td>${itemsSummary}</td>
+                <td>₹${order.total}</td>
+                <td><span class="status-badge ${statusClass(order.status)}">${order.status}</span></td>
+            </tr>`;
+        });
+
+        html += '</table>';
+        container.innerHTML = html;
+    }
+
+    loadProductGrid();
+    loadWishlist();
+    loadOrders();
+</script>
+
+</body>
+
+</html>

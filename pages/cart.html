@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esystem | Cart</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap');
+
+        :root{
+            --ink:#12172B;
+            --ink-soft:#5B6280;
+            --paper:#F7F8FC;
+            --paper-dim:#ECEEF6;
+            --line:#E1E4EF;
+            --brand:#3B49DF;
+            --brand-dark:#2635B0;
+            --accent:#FF7A45;
+            --accent-dark:#E85F2C;
+            --success:#1E9E6C;
+            --success-bg:#E7F7EF;
+            --radius:16px;
+        }
+
+        *{margin:0;padding:0;box-sizing:border-box;}
+
+        body{
+            font-family:'Inter',Arial,sans-serif;
+            background:var(--paper);
+            color:var(--ink);
+        }
+
+        h1,h2,h3{font-family:'Sora',Arial,sans-serif;}
+
+        header.top{
+            background:var(--ink);
+            color:#fff;
+            padding:16px 28px;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+        }
+
+        header.top .logo{font-family:'Sora',Arial,sans-serif;font-weight:800;font-size:19px;}
+        header.top .logo span{color:var(--accent);}
+
+        nav{display:flex;gap:26px;}
+
+        nav a{
+            text-decoration:none;
+            color:#C4C9E6;
+            font-weight:600;
+            font-size:14px;
+            transition:color .2s ease;
+        }
+
+        nav a:hover, nav a.active{color:#fff;}
+
+        .wrap{
+            max-width:1080px;
+            margin:36px auto 60px;
+            padding:0 24px;
+        }
+
+        h2.title{font-size:26px;margin-bottom:20px;}
+
+        .banner{
+            padding:12px 16px;
+            border-radius:10px;
+            margin-bottom:20px;
+            font-weight:600;
+            font-size:14px;
+        }
+
+        .banner.info{background:var(--success-bg);color:var(--success);}
+
+        .layout{
+            display:grid;
+            grid-template-columns:2fr 1fr;
+            gap:24px;
+            align-items:start;
+        }
+
+        .items{
+            background:#fff;
+            border:1px solid var(--line);
+            border-radius:var(--radius);
+            overflow:hidden;
+        }
+
+        .row{
+            display:flex;
+            align-items:center;
+            gap:16px;
+            padding:18px 20px;
+            border-bottom:1px solid var(--line);
+        }
+
+        .row:last-child{border-bottom:none;}
+
+        .row .thumb{
+            width:52px;height:52px;
+            border-radius:10px;
+            background:var(--paper-dim);
+            display:flex;align-items:center;justify-content:center;
+            font-size:24px;
+            flex-shrink:0;
+        }
+
+        .row .info{flex:1;}
+        .row .info h4{font-size:15px;font-weight:700;}
+        .row .info .qty{color:var(--ink-soft);font-size:13px;margin-top:2px;}
+
+        .row .amount{
+            font-family:'JetBrains Mono',monospace;
+            font-weight:600;
+            font-size:15px;
+            color:var(--brand);
+            width:100px;
+            text-align:right;
+        }
+
+        .row form{margin-left:8px;}
+
+        .row button{
+            background:var(--danger-bg,#FDEAEA);
+            color:#E23D45;
+            border:none;
+            padding:9px 14px;
+            border-radius:8px;
+            font-weight:700;
+            font-size:13px;
+            cursor:pointer;
+            transition:background .2s ease;
+        }
+
+        .row button:hover{background:#F9D3D5;}
+
+        .summary{
+            background:#fff;
+            border:1px solid var(--line);
+            border-radius:var(--radius);
+            padding:22px;
+        }
+
+        .summary h3{font-size:16px;margin-bottom:16px;}
+
+        .summary .line{
+            display:flex;
+            justify-content:space-between;
+            font-size:14px;
+            color:var(--ink-soft);
+            margin-bottom:10px;
+        }
+
+        .summary .total{
+            display:flex;
+            justify-content:space-between;
+            font-size:18px;
+            font-weight:700;
+            padding-top:12px;
+            margin-top:6px;
+            border-top:1px solid var(--line);
+        }
+
+        .summary .total .amt{
+            font-family:'JetBrains Mono',monospace;
+            color:var(--brand);
+        }
+
+        .summary form{margin-top:20px;}
+
+        .summary button{
+            width:100%;
+            padding:13px;
+            border:none;
+            border-radius:10px;
+            background:var(--accent);
+            color:#fff;
+            font-weight:700;
+            font-size:14px;
+            cursor:pointer;
+            transition:background .2s ease;
+        }
+
+        .summary button:hover{background:var(--accent-dark);}
+
+        .continue{
+            display:block;
+            text-align:center;
+            margin-top:12px;
+        }
+
+        .continue button{
+            width:100%;
+            padding:13px;
+            border:1.5px solid var(--ink);
+            border-radius:10px;
+            background:transparent;
+            color:var(--ink);
+            font-weight:700;
+            font-size:14px;
+            cursor:pointer;
+            transition:background .2s ease, color .2s ease;
+        }
+
+        .continue button:hover{background:var(--ink);color:#fff;}
+
+        .empty{
+            padding:40px 20px;
+            text-align:center;
+            color:var(--ink-soft);
+        }
+
+        footer{
+            text-align:center;
+            color:var(--ink-soft);
+            padding:20px;
+            font-size:13px;
+            font-family:'JetBrains Mono',monospace;
+        }
+
+        @media(max-width:760px){
+            .layout{grid-template-columns:1fr;}
+        }
+    </style>
+
+</head>
+
+<body>
+
+<header class="top">
+    <div class="logo">E<span>System</span></div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/products">Products</a>
+        <a href="/cart" class="active">Cart</a>
+        <a href="/login">Logout</a>
+    </nav>
+</header>
+
+<div class="wrap">
+
+<div id="banner" class="banner" style="display:none;"></div>
+
+<h2 class="title">Your shopping cart</h2>
+
+<div class="layout">
+
+    <div class="items" id="cartItems">
+        <div class="empty">Loading cart...</div>
+    </div>
+
+    <div class="summary">
+
+        <h3>Order summary</h3>
+
+        <div class="line"><span>Items</span><span id="summaryItems">0</span></div>
+        <div class="line"><span>Shipping</span><span>Free</span></div>
+
+        <div class="total"><span>Total</span><span class="amt" id="summaryTotal">₹0</span></div>
+
+        <form action="/checkout" method="post">
+            <input type="hidden" name="username" id="checkoutUsername" value="customer">
+            <button type="submit">Proceed to Checkout</button>
+        </form>
+
+        <a class="continue" href="/products">
+            <button type="button">Continue Shopping</button>
+        </a>
+
+    </div>
+
+</div>
+
+</div>
+
+<footer>© 2026 Esystem Website</footer>
+
+<script>
+    function getCookie(name) {
+        const match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+        return match ? decodeURIComponent(match[2]) : null;
+    }
+
+    const loggedInUser = getCookie('username') || 'customer';
+    document.getElementById('checkoutUsername').value = loggedInUser;
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('msg')) {
+        const banner = document.getElementById('banner');
+        banner.textContent = params.get('msg');
+        banner.className = 'banner info';
+        banner.style.display = 'block';
+    }
+
+    async function loadCart() {
+        const res = await fetch(`/cart/${loggedInUser}`);
+        const result = await res.json();
+
+        const cartItems = result.cart || [];
+        const total = result.total || 0;
+        const totalItems = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+
+        const container = document.getElementById('cartItems');
+
+        if (cartItems.length === 0) {
+            container.innerHTML = `<div class="empty">Your cart is empty.</div>`;
+        } else {
+            container.innerHTML = cartItems.map(item => `
+                <div class="row">
+                    <div class="thumb">🛒</div>
+                    <div class="info">
+                        <h4>${item.name}</h4>
+                        <div class="qty">₹${item.price} &times; ${item.quantity}</div>
+                    </div>
+                    <div class="amount">₹${item.price * item.quantity}</div>
+                    <form action="/cart/remove" method="post">
+                        <input type="hidden" name="username" value="${loggedInUser}">
+                        <input type="hidden" name="pid" value="${item.id}">
+                        <button>Remove</button>
+                    </form>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('summaryItems').textContent = totalItems;
+        document.getElementById('summaryTotal').textContent = `₹${total}`;
+    }
+
+    loadCart();
+</script>
+
+</body>
+
+</html>

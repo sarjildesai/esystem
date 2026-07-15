@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce | Login</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap');
+
+        :root{
+            --ink:#12172B;
+            --ink-soft:#5B6280;
+            --paper:#F7F8FC;
+            --line:#E1E4EF;
+            --brand:#3B49DF;
+            --brand-dark:#2635B0;
+            --accent:#FF7A45;
+            --success:#1E9E6C;
+            --success-bg:#E7F7EF;
+            --danger:#E23D45;
+            --danger-bg:#FDEAEA;
+        }
+
+        *{margin:0;padding:0;box-sizing:border-box;}
+
+        body{
+            font-family:'Inter',Arial,sans-serif;
+            background:var(--paper);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            min-height:100vh;
+            padding:24px;
+        }
+
+        h1,h2,h3{font-family:'Sora',Arial,sans-serif;}
+
+        .shell{
+            display:flex;
+            width:100%;
+            max-width:840px;
+            min-height:520px;
+            background:#fff;
+            border-radius:20px;
+            overflow:hidden;
+            box-shadow:0 30px 60px -20px rgba(18,23,43,.25);
+        }
+
+        .brand-panel{
+            flex:1;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(255,122,69,.35), transparent 50%),
+                linear-gradient(160deg,#1A2140,var(--ink));
+            color:#fff;
+            padding:44px 36px;
+            display:flex;
+            flex-direction:column;
+            justify-content:space-between;
+        }
+
+        .brand-panel .logo{font-size:22px;font-weight:800;letter-spacing:-.01em;}
+        .brand-panel .quote{font-size:20px;line-height:1.5;color:#DDE0F5;font-weight:500;}
+        .brand-panel .quote span{color:var(--accent);}
+        .brand-panel .foot{font-size:13px;color:#8B92B8;font-family:'JetBrains Mono',monospace;}
+
+        .form-panel{
+            flex:1.1;
+            padding:48px 44px;
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+        }
+
+        .form-panel h2{font-size:26px;margin-bottom:6px;}
+        .form-panel .lead{color:var(--ink-soft);margin-bottom:22px;font-size:14px;}
+
+        .banner{
+            padding:11px 14px;
+            border-radius:10px;
+            margin-bottom:16px;
+            text-align:left;
+            font-size:13px;
+            font-weight:600;
+            display:none;
+        }
+
+        .banner.error{background:var(--danger-bg);color:var(--danger);display:block;}
+        .banner.success{background:var(--success-bg);color:var(--success);display:block;}
+
+        label{
+            display:block;
+            font-size:13px;
+            font-weight:600;
+            color:var(--ink);
+            margin-bottom:6px;
+        }
+
+        input{
+            width:100%;
+            padding:12px 14px;
+            margin-bottom:16px;
+            border:1.5px solid var(--line);
+            border-radius:10px;
+            font-size:15px;
+            font-family:'Inter',Arial,sans-serif;
+            background:var(--paper);
+            transition:border-color .2s ease;
+        }
+
+        input:focus{
+            outline:none;
+            border-color:var(--brand);
+            background:#fff;
+        }
+
+        button{
+            width:100%;
+            padding:13px;
+            border:none;
+            border-radius:10px;
+            background:var(--brand);
+            color:#fff;
+            font-size:15px;
+            font-weight:700;
+            font-family:'Inter',Arial,sans-serif;
+            cursor:pointer;
+            transition:background .2s ease;
+        }
+
+        button:hover{background:var(--brand-dark);}
+
+        .links{
+            text-align:center;
+            margin-top:20px;
+            font-size:14px;
+            color:var(--ink-soft);
+        }
+
+        a{
+            text-decoration:none;
+            color:var(--brand);
+            font-weight:700;
+        }
+
+        a:hover{color:var(--accent);}
+
+        hr{
+            border:none;
+            border-top:1px solid var(--line);
+            margin:22px 0 0;
+        }
+
+        @media(max-width:720px){
+            .shell{flex-direction:column;min-height:0;}
+            .brand-panel{padding:32px;}
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="shell">
+
+    <div class="brand-panel">
+        <div class="logo">ESystem</div>
+        <div class="quote">Sign in to pick up your cart<span>.</span><br>Everything's right where you left it.</div>
+        <div class="foot">SECURE_LOGIN // ESYSTEM</div>
+    </div>
+
+    <div class="form-panel">
+
+        <h2>Welcome back</h2>
+        <p class="lead">Login to your account</p>
+
+        <div id="banner" class="banner"></div>
+
+        <form action="/login" method="post">
+
+            <label>Username</label>
+
+            <input
+                type="text"
+                name="username"
+                placeholder="Enter Username"
+                required>
+
+            <label>Password</label>
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Enter Password"
+                required>
+
+            <button type="submit">
+                Login
+            </button>
+
+        </form>
+
+        <hr>
+
+        <div class="links">
+
+            Don't have an account?
+            <a href="/register">Register</a>
+            <br><br>
+            <a href="/"> Home</a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const banner = document.getElementById('banner');
+
+    if (params.get('error')) {
+        banner.textContent = params.get('error');
+        banner.className = 'banner error';
+    } else if (params.get('registered')) {
+        banner.textContent = 'Registration successful! Please log in.';
+        banner.className = 'banner success';
+    }
+</script>
+
+</body>
+</html>

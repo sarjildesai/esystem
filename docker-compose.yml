@@ -1,0 +1,10 @@
+﻿services:
+  web:
+    build: .
+    container_name: esystem-web
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data_store.json:/app/data_store.json
+      - ./static/images:/app/static/images
+    restart: unless-stopped
